@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Thiệp Mời Cưới | Minh Khôi &amp; Thảo Vy</title>
-    <meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của Minh Khôi & Thảo Vy.">
+    <title>Thiệp Mời Cưới | Phương Nam &amp; Hà Thu</title>
+    <meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng gia đình chúng tôi trong ngày trọng đại của Phương Nam & Hà Thu.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -196,7 +196,7 @@
                         Thiệp Mời Thành Hôn
                     </p>
                     <h1 class="font-script text-5xl sm:text-6xl text-burgundy leading-tight my-2" id="env-couple-names">
-                        Minh Khôi &amp; Thảo Vy
+                        Phương Nam &amp; Hà Thu
                     </h1>
                     <p class="font-editorial italic text-lg text-muted mb-6" id="env-wedding-date">
                         Chủ Nhật, 20 . 12 . 2026
@@ -205,7 +205,7 @@
                     <!-- Con dấu sáp Wax Seal tương tác -->
                     <div class="my-5 flex justify-center">
                         <button onclick="openEnvelope()" aria-label="Mở thiệp cưới" class="wax-seal w-20 h-20 rounded-full flex flex-col items-center justify-center text-ivory cursor-pointer hover:scale-105 active:scale-95 transition-transform group">
-                            <span class="font-serif text-xl font-bold tracking-wider text-[#F5DFB0]" id="env-monogram">K&amp;V</span>
+                            <span class="font-serif text-xl font-bold tracking-wider text-[#F5DFB0]" id="env-monogram">N&amp;T</span>
                             <span class="text-[9px] uppercase tracking-widest text-ivory/80 mt-0.5">Mở thiệp</span>
                         </button>
                     </div>
@@ -239,11 +239,12 @@
 
         <!-- HERO SECTION -->
         <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-            <!-- Ảnh nền Hero -->
+            <!-- Ảnh nền Hero: thay file images/cover.jpg trong thư mục images/ -->
             <img id="hero-bg-image"
-                 src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85"
-                 onerror="this.src='https://placehold.co/1600x1000/8B1E24/FAF7F2?text=Minh+Khoi+%26+Thao+Vy'"
-                 alt="Ảnh cưới Minh Khôi và Thảo Vy"
+                 src="images/cover.jpg"
+                 data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85"
+                 onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/1600x1000/8B1E24/FAF7F2?text=Phuong+Nam+%26+Ha+Thu'; }"
+                 alt="Ảnh cưới Phương Nam và Hà Thu"
                  class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
             <!-- Lớp phủ gradient sang trọng -->
             <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-[#FAF7F2]"></div>
@@ -260,7 +261,7 @@
                 </p>
 
                 <h1 class="font-script text-6xl sm:text-8xl text-white drop-shadow-md my-3 leading-none" id="hero-names">
-                    Minh Khôi <span class="text-champagne text-5xl sm:text-7xl">&amp;</span> Thảo Vy
+                    Phương Nam <span class="text-champagne text-5xl sm:text-7xl">&amp;</span> Hà Thu
                 </h1>
 
                 <div class="flex items-center justify-center gap-4 my-6">
@@ -318,7 +319,7 @@
                         </p>
                         <div class="mt-4 pt-3 border-t border-champagne/20">
                             <span class="text-[11px] uppercase tracking-widest text-muted block">Chú Rể</span>
-                            <span class="font-script text-4xl text-burgundy" id="groom-name-short">Minh Khôi</span>
+                            <span class="font-script text-4xl text-burgundy" id="groom-name-short">Phương Nam</span>
                         </div>
                     </div>
 
@@ -334,7 +335,7 @@
                         </p>
                         <div class="mt-4 pt-3 border-t border-champagne/20">
                             <span class="text-[11px] uppercase tracking-widest text-muted block">Cô Dâu</span>
-                            <span class="font-script text-4xl text-burgundy" id="bride-name-short">Thảo Vy</span>
+                            <span class="font-script text-4xl text-burgundy" id="bride-name-short">Hà Thu</span>
                         </div>
                     </div>
                 </div>
@@ -418,7 +419,7 @@
                             <i class="fa-solid fa-map-location-dot"></i>
                             <span>Xem Bản Đồ</span>
                         </a>
-                        <button onclick="downloadICS('Lễ Vu Quy Minh Khôi & Thảo Vy', '20261219T110000', '20261219T140000', 'White Palace, 194 Hoàng Văn Thụ, TP.HCM')"
+                        <button onclick="downloadICS('Lễ Vu Quy Phương Nam & Hà Thu', '20261219T110000', '20261219T140000', 'White Palace, 194 Hoàng Văn Thụ, TP.HCM')"
                                 class="py-3 px-4 rounded-xl bg-ivory border border-champagne text-charcoal text-xs font-medium hover:bg-cream transition-colors flex items-center justify-center gap-2">
                             <i class="fa-regular fa-calendar-plus text-burgundy"></i>
                             <span>Lưu Lịch</span>
@@ -462,7 +463,7 @@
                             <i class="fa-solid fa-map-location-dot"></i>
                             <span>Xem Bản Đồ</span>
                         </a>
-                        <button onclick="downloadICS('Lễ Thành Hôn Minh Khôi & Thảo Vy', '20261220T173000', '20261220T210000', 'JW Marriott Hotel Hanoi, Số 8 Đỗ Đức Dục, Hà Nội')"
+                        <button onclick="downloadICS('Lễ Thành Hôn Phương Nam & Hà Thu', '20261220T173000', '20261220T210000', 'JW Marriott Hotel Hanoi, Số 8 Đỗ Đức Dục, Hà Nội')"
                                 class="py-3 px-4 rounded-xl bg-ivory border border-champagne text-charcoal text-xs font-medium hover:bg-cream transition-colors flex items-center justify-center gap-2">
                             <i class="fa-regular fa-calendar-plus text-burgundy"></i>
                             <span>Lưu Lịch</span>
@@ -608,7 +609,7 @@
 
         <!-- FOOTER & NÚT MỞ CÔNG CỤ TẠO 500 LINK CHO CÔ DÂU CHÚ RỂ -->
         <footer class="py-10 px-4 bg-[#231917] text-ivory/80 text-center">
-            <p class="font-script text-4xl text-champagne mb-2">Minh Khôi &amp; Thảo Vy</p>
+            <p class="font-script text-4xl text-champagne mb-2">Phương Nam &amp; Hà Thu</p>
             <p class="text-xs tracking-widest uppercase text-ivory/60 mb-6">Cảm ơn bạn đã là một phần trong ngày hạnh phúc của chúng tôi</p>
 
             <!-- Nút dành riêng cho Cô Dâu Chú Rể để tạo 500 link khách mời -->
@@ -637,13 +638,14 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- QR Chú Rể -->
+                <!-- QR Chú Rể: thay file images/qr-groom.jpg trong thư mục images/ -->
                 <div class="bg-white p-4 rounded-2xl border border-champagne/40 text-center">
                     <span class="text-[11px] uppercase tracking-wider font-semibold text-burgundy block mb-2">Mừng Cưới Chú Rể</span>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STK:190368889999-Techcombank-NGUYEN%20MINH%20KHOI"
-                         onerror="this.src='https://placehold.co/180x180/FAF7F2/8B1E24?text=QR+Chu+Re'"
-                         alt="QR Chú Rể" class="w-36 h-36 mx-auto rounded-xl border border-cream p-1">
-                    <p class="font-semibold text-sm text-charcoal mt-3">NGUYỄN MINH KHÔI</p>
+                    <img src="images/qr-groom.jpg"
+                         data-fallback="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STK:190368889999-Techcombank-PHUONG%20NAM"
+                         onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/180x180/FAF7F2/8B1E24?text=QR+Chu+Re'; }"
+                         alt="QR Mừng Cưới Phương Nam" class="w-36 h-36 mx-auto rounded-xl border border-cream p-1 object-contain">
+                    <p class="font-semibold text-sm text-charcoal mt-3">PHƯƠNG NAM</p>
                     <p class="text-xs text-muted">Techcombank</p>
                     <p class="font-mono text-sm font-bold text-burgundy mt-1">1903 6888 9999</p>
                     <button onclick="copyText('190368889999', 'Đã sao chép STK Chú Rể!')"
@@ -652,13 +654,14 @@
                     </button>
                 </div>
 
-                <!-- QR Cô Dâu -->
+                <!-- QR Cô Dâu: thay file images/qr-bride.jpg trong thư mục images/ -->
                 <div class="bg-white p-4 rounded-2xl border border-champagne/40 text-center">
                     <span class="text-[11px] uppercase tracking-wider font-semibold text-burgundy block mb-2">Mừng Cưới Cô Dâu</span>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STK:001100456789-Vietcombank-LE%20THAO%20VY"
-                         onerror="this.src='https://placehold.co/180x180/FAF7F2/8B1E24?text=QR+Co+Dau'"
-                         alt="QR Cô Dâu" class="w-36 h-36 mx-auto rounded-xl border border-cream p-1">
-                    <p class="font-semibold text-sm text-charcoal mt-3">LÊ THẢO VY</p>
+                    <img src="images/qr-bride.jpg"
+                         data-fallback="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STK:001100456789-Vietcombank-HA%20THU"
+                         onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/180x180/FAF7F2/8B1E24?text=QR+Co+Dau'; }"
+                         alt="QR Mừng Cưới Hà Thu" class="w-36 h-36 mx-auto rounded-xl border border-cream p-1 object-contain">
+                    <p class="font-semibold text-sm text-charcoal mt-3">HÀ THU</p>
                     <p class="text-xs text-muted">Vietcombank</p>
                     <p class="font-mono text-sm font-bold text-burgundy mt-1">0011 0045 6789</p>
                     <button onclick="copyText('001100456789', 'Đã sao chép STK Cô Dâu!')"
@@ -737,11 +740,11 @@
          * 1. CẤU HÌNH THÔNG TIN CƠ BẢN (BẠN CÓ THỂ THAY ĐỔI TẠI ĐÂY)
          */
         const WEDDING_CONFIG = {
-            groomFull: "Nguyễn Minh Khôi",
-            groomShort: "Minh Khôi",
-            brideFull: "Lê Thảo Vy",
-            brideShort: "Thảo Vy",
-            monogram: "K&V",
+            groomFull: "Phương Nam",
+            groomShort: "Phương Nam",
+            brideFull: "Hà Thu",
+            brideShort: "Hà Thu",
+            monogram: "N&T",
             weddingDateDisplay: "20 . 12 . 2026",
             weddingDateText: "Chủ Nhật, 20 . 12 . 2026",
             lunarDateText: "(Tức ngày 12 tháng 11 năm Bính Ngọ)",
@@ -751,14 +754,29 @@
             googleSheetWebhookURL: ""
         };
 
-        // Danh sách ảnh cưới (Dùng ảnh Unsplash chất lượng cao, bạn thay bằng link ảnh của bạn)
+        // Danh sách ảnh album cưới: chỉ cần tạo thư mục "images/" ngang hàng với index.html
+        // và đặt các file couple-1.jpg, couple-2.jpg, couple-3.jpg, couple-4.jpg vào đó.
         const GALLERY_IMAGES = [
-            "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
-            "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
-            "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80",
-            "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80",
-            "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80",
-            "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+            {
+                src: "images/couple-1.jpg",
+                fallback: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+                caption: "Ảnh cưới 1 - images/couple-1.jpg"
+            },
+            {
+                src: "images/couple-2.jpg",
+                fallback: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+                caption: "Ảnh cưới 2 - images/couple-2.jpg"
+            },
+            {
+                src: "images/couple-3.jpg",
+                fallback: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80",
+                caption: "Ảnh cưới 3 - images/couple-3.jpg"
+            },
+            {
+                src: "images/couple-4.jpg",
+                fallback: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80",
+                caption: "Ảnh cưới 4 - images/couple-4.jpg"
+            }
         ];
 
         // Dữ liệu lời chúc mẫu ban đầu
@@ -773,13 +791,13 @@
                 name: "Chị Minh Thư & Bạn bè",
                 side: "Nhà Gái",
                 status: "Sẽ tham dự",
-                wish: "Cô dâu xinh đẹp tuyệt vời! Chúc Minh Khôi và Thảo Vy mãi yêu thương và đồng hành cùng nhau."
+                wish: "Cô dâu xinh đẹp tuyệt vời! Chúc Phương Nam và Hà Thu mãi yêu thương và đồng hành cùng nhau."
             },
             {
                 name: "Anh Quốc Bảo (Đà Nẵng)",
                 side: "Nhà Trai",
                 status: "Sẽ tham dự",
-                wish: "Hẹn gặp hai vợ chồng vào ngày vui tại Hà Nội nhé. Chúc mừng hạnh phúc!"
+                wish: "Hẹn gặp hai vợ chồng vào ngày vui nhé. Chúc mừng hạnh phúc Phương Nam & Hà Thu!"
             }
         ];
 
@@ -793,16 +811,12 @@
 
             document.getElementById('env-guest-name').textContent = guestName;
             document.getElementById('main-guest-name').textContent = guestName;
-
-            // Điền sẵn tên vào ô RSVP nếu có tham số khách mời
-            if (rawGuest) {
-                document.getElementById('rsvp-name').value = guestName;
-                document.title = `Thiệp Mời Cưới Kính Gửi ${guestName} | ${WEDDING_CONFIG.groomShort} & ${WEDDING_CONFIG.brideShort}`;
-            }
-
-            // Gán sẵn URL hiện tại vào công cụ tạo link hàng loạt
-            const baseUrl = window.location.href.split('?')[0];
-            document.getElementById('bulk-base-url').value = baseUrl;
+            // Gán sẵn URL hiện tại vào công cụ tạo link hàng loạt (mặc định trỏ đúng repo của bạn nếu mở local)
+            const cleanCurrentUrl = window.location.href.split('?')[0];
+            const defaultBaseUrl = cleanCurrentUrl.startsWith('http')
+                ? cleanCurrentUrl
+                : "https://nambang0410.github.io/Thiep_cuoi/";
+            document.getElementById('bulk-base-url').value = defaultBaseUrl;
         }
 
         /**
@@ -925,10 +939,18 @@
          */
         function renderGallery() {
             const grid = document.getElementById('gallery-grid');
-            grid.innerHTML = GALLERY_IMAGES.map((url, idx) => `
-                <div onclick="openLightbox('${url}')" class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md cursor-pointer bg-ivory border border-champagne/30">
-                    <img src="${url}"
-                         onerror="this.src='https://placehold.co/600x800/FAF7F2/8B1E24?text=Anh+Cuoi+${idx + 1}'"
+            grid.innerHTML = GALLERY_IMAGES.map((item, idx) => {
+                const imgSrc = typeof item === 'string' ? item : item.src;
+                const fallbackSrc = typeof item === 'string'
+                    ? `https://placehold.co/600x800/FAF7F2/8B1E24?text=Anh+Cuoi+${idx + 1}`
+                    : (item.fallback || `https://placehold.co/600x800/FAF7F2/8B1E24?text=Anh+Cuoi+${idx + 1}`);
+                const placeholderSrc = `https://placehold.co/600x800/FAF7F2/8B1E24?text=Anh+Cuoi+${idx + 1}`;
+
+                return `
+                <div onclick="openLightbox(this.querySelector('img').currentSrc || '${imgSrc}', '${fallbackSrc}', '${placeholderSrc}')" class="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md cursor-pointer bg-ivory border border-champagne/30">
+                    <img src="${imgSrc}"
+                         data-fallback="${fallbackSrc}"
+                         onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = '${placeholderSrc}'; }"
                          alt="Ảnh cưới ${idx + 1}"
                          loading="lazy"
                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
@@ -938,12 +960,22 @@
                         </span>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
-        function openLightbox(src) {
+        function openLightbox(src, fallbackSrc = '', placeholderSrc = '') {
             const modal = document.getElementById('lightbox-modal');
-            document.getElementById('lightbox-img').src = src;
+            const imgEl = document.getElementById('lightbox-img');
+            imgEl.dataset.fallback = fallbackSrc;
+            imgEl.onerror = function () {
+                if (this.dataset.fallback && this.src !== this.dataset.fallback) {
+                    this.src = this.dataset.fallback;
+                } else if (placeholderSrc) {
+                    this.src = placeholderSrc;
+                }
+            };
+            imgEl.src = src;
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
