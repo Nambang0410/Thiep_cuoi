@@ -9,31 +9,29 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo -->
+    <!-- Google Fonts & Font Awesome Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Tone.js cho âm thanh nhạc nền piano lãng mạn không cần file ngoài -->
+    <!-- Tone.js cho nhạc nền piano không lời -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-    <!-- Cấu hình Tailwind & Bảng màu Luxury Editorial -->
+    <!-- Cấu hình Tailwind & Bảng màu Minimalist Editorial (Trắng Kem - Nâu Be - Đen Than) khớp bộ ảnh -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        ivory: '#FAF7F2',
-                        cream: '#F3ECE1',
-                        champagne: '#C5A059',
-                        champagneDark: '#A6823E',
-                        burgundy: '#8B1E24',
-                        burgundyDark: '#681217',
-                        charcoal: '#2C2623',
-                        muted: '#6E645F',
+                        ivory: '#FAF8F5',
+                        cream: '#F0EBE3',
+                        champagne: '#B89B72',
+                        champagneDark: '#8F734D',
+                        burgundy: '#3A322C',
+                        burgundyDark: '#231E1A',
+                        charcoal: '#24201D',
+                        muted: '#746A62',
                     },
                     fontFamily: {
                         sans: ['"Be Vietnam Pro"', 'sans-serif'],
@@ -42,9 +40,9 @@
                         script: ['"Pinyon Script"', 'cursive'],
                     },
                     boxShadow: {
-                        'luxury': '0 20px 50px -12px rgba(44, 38, 35, 0.12)',
-                        'card': '0 10px 30px -5px rgba(197, 160, 89, 0.15)',
-                        'seal': '0 8px 20px rgba(104, 18, 23, 0.45), inset 0 2px 4px rgba(255,255,255,0.3)',
+                        'luxury': '0 20px 50px -12px rgba(36, 32, 29, 0.10)',
+                        'card': '0 10px 30px -5px rgba(184, 155, 114, 0.18)',
+                        'seal': '0 8px 20px rgba(35, 30, 26, 0.45), inset 0 2px 4px rgba(255,255,255,0.3)',
                     }
                 }
             }
@@ -54,56 +52,57 @@
     <style>
         /* Tinh chỉnh thẩm mỹ & Hiệu ứng chuyển động cao cấp */
         body {
-            background-color: #FAF7F2;
-            color: #2C2623;
+            background-color: #FAF8F5;
+            color: #24201D;
             font-family: 'Be Vietnam Pro', sans-serif;
             overflow-x: hidden;
         }
 
         /* Hoa văn chìm sang trọng */
         .bg-paper-texture {
-            background-color: #FAF7F2;
-            background-image: radial-gradient(#C5A059 0.5px, transparent 0.5px), radial-gradient(#C5A059 0.5px, #FAF7F2 0.5px);
+            background-color: #FAF8F5;
+            background-image: radial-gradient(#B89B72 0.5px, transparent 0.5px), radial-gradient(#B89B72 0.5px, #FAF8F5 0.5px);
             background-size: 28px 28px;
             background-position: 0 0, 14px 14px;
             background-blend-mode: multiply;
         }
 
         .bg-paper-subtle {
-            background-image: linear-gradient(to bottom, rgba(250, 247, 242, 0.96), rgba(243, 236, 225, 0.96));
+            background-image: linear-gradient(to bottom, rgba(250, 248, 245, 0.96), rgba(240, 235, 227, 0.96));
+        }
+
+        /* Hoa văn chìm sang trọng */
+        /* Con dấu sáp Wax Seal tông Champagne/Nâu Taupe sang trọng */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #8C775E, #5A4B3C 62%, #3A322C 100%);
+            border: 3px solid rgba(240, 235, 227, 0.65);
+            box-shadow: 0 10px 25px rgba(36, 32, 29, 0.42), inset 0 2px 6px rgba(255, 248, 235, 0.35), inset 0 -3px 6px rgba(20, 16, 14, 0.55);
         }
 
         /* Hiệu ứng mở phong bì (Envelope Intro) */
         #envelope-overlay {
-            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.1s ease;
+            transition: opacity 0.65s ease, visibility 0.65s ease;
         }
-        #envelope-overlay.opened {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .envelope-flap {
+        #envelope-overlay .envelope-flap {
             transform-origin: top center;
-            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #envelope-overlay .envelope-card {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
         }
         #envelope-overlay.opening .envelope-flap {
             transform: rotateX(180deg);
         }
-        #envelope-overlay.opening .wax-seal {
-            transform: scale(1.15);
-            opacity: 0;
-            transition: all 0.5s ease;
-        }
         #envelope-overlay.opening .envelope-card {
-            transform: translateY(-40px);
-            transition: transform 0.9s ease 0.2s;
+            transform: translateY(-24px) scale(0.96);
+            opacity: 0;
         }
-
-        /* Con dấu sáp Wax Seal */
-        .wax-seal {
-            background: radial-gradient(circle at 30% 30%, #A8282F, #8B1E24 60%, #5C0F14 100%);
-            border: 3px solid rgba(197, 160, 89, 0.5);
-            box-shadow: 0 10px 25px rgba(92, 15, 20, 0.5), inset 0 2px 6px rgba(255, 220, 220, 0.35), inset 0 -3px 6px rgba(40, 5, 8, 0.6);
+        #envelope-overlay.opening {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #envelope-overlay.opened {
+            display: none !important;
         }
 
         /* Khung viền kép nghệ thuật */
@@ -114,7 +113,7 @@
             content: '';
             position: absolute;
             inset: 8px;
-            border: 1px solid rgba(197, 160, 89, 0.45);
+            border: 1px solid rgba(184, 155, 114, 0.45);
             border-radius: inherit;
             pointer-events: none;
         }
@@ -144,10 +143,10 @@
             width: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #FAF7F2;
+            background: #FAF8F5;
         }
         ::-webkit-scrollbar-thumb {
-            background: #C5A059;
+            background: #B89B72;
             border-radius: 999px;
         }
     </style>
@@ -239,15 +238,15 @@
 
         <!-- HERO SECTION -->
         <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-            <!-- Ảnh nền Hero: thay file images/cover.jpg trong thư mục images/ -->
+            <!-- Ảnh nền Hero: sử dụng ảnh ngang MR5_1513.jpg trong thư mục images/ -->
             <img id="hero-bg-image"
-                 src="images/cover.jpg"
+                 src="images/MR5_1513.jpg"
                  data-fallback="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85"
-                 onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/1600x1000/8B1E24/FAF7F2?text=Phuong+Nam+%26+Ha+Thu'; }"
-                 alt="Ảnh cưới Phương Nam và Hà Thu"
+                 onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/1600x1000/3A322C/FAF8F5?text=Phuong+Nam+%26+Ha+Thu'; }"
+                 alt="Ảnh cưới Nguyễn Phương Nam và Nguyễn Thị Hà Thu"
                  class="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-1000">
-            <!-- Lớp phủ gradient sang trọng -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-[#FAF7F2]"></div>
+            <!-- Lớp phủ gradient dịu nhẹ hợp tông trắng kem -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-[#FAF8F5]"></div>
 
             <div class="relative z-10 max-w-3xl mx-auto px-5 pt-16 pb-20 text-center text-ivory">
                 <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-champagne/40 mb-6">
@@ -308,34 +307,39 @@
                 <!-- Chia cột Nhà Trai & Nhà Gái chuẩn truyền thống Việt Nam -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 pt-8 border-t border-champagne/30 text-center">
                     <!-- Nhà Trai -->
-                    <div class="p-5 rounded-2xl bg-ivory/70 border border-champagne/25">
-                        <p class="text-xs uppercase tracking-[0.22em] text-champagneDark font-semibold mb-2">
-                            Đại Diện Nhà Trai
-                        </p>
-                        <p class="font-serif text-lg font-bold text-charcoal" id="groom-father">Ông Nguyễn Văn Hùng</p>
-                        <p class="font-serif text-lg font-bold text-charcoal mb-2" id="groom-mother">Bà Trần Thị Lan Anh</p>
-                        <p class="text-xs text-muted leading-relaxed" id="groom-address">
-                            Số 128 Phố Huế, Quận Hai Bà Trưng, Hà Nội
-                        </p>
-                        <div class="mt-4 pt-3 border-t border-champagne/20">
+                    <div class="p-5 rounded-2xl bg-ivory/70 border border-champagne/25 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.22em] text-champagneDark font-semibold mb-3">
+                                Đại Diện Nhà Trai
+                            </p>
+                            <p class="font-serif text-lg font-bold text-charcoal mb-2" id="groom-mother">Bà Trần Thị Hồng</p>
+                            <p class="text-xs text-muted leading-relaxed" id="groom-address">
+                                Số 128 Phố Huế, Quận Hai Bà Trưng, Hà Nội
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-champagne/20">
                             <span class="text-[11px] uppercase tracking-widest text-muted block">Chú Rể</span>
-                            <span class="font-script text-4xl text-burgundy" id="groom-name-short">Phương Nam</span>
+                            <span class="font-script text-4xl text-burgundy block my-1" id="groom-name-short">Phương Nam</span>
+                            <span class="font-serif text-sm font-semibold text-charcoal">Nguyễn Phương Nam</span>
                         </div>
                     </div>
 
                     <!-- Nhà Gái -->
-                    <div class="p-5 rounded-2xl bg-ivory/70 border border-champagne/25">
-                        <p class="text-xs uppercase tracking-[0.22em] text-champagneDark font-semibold mb-2">
-                            Đại Diện Nhà Gái
-                        </p>
-                        <p class="font-serif text-lg font-bold text-charcoal" id="bride-father">Ông Lê Hoàng Nam</p>
-                        <p class="font-serif text-lg font-bold text-charcoal mb-2" id="bride-mother">Bà Phạm Minh Châu</p>
-                        <p class="text-xs text-muted leading-relaxed" id="bride-address">
-                            Số 45 Đường Nguyễn Du, Quận 1, TP. Hồ Chí Minh
-                        </p>
-                        <div class="mt-4 pt-3 border-t border-champagne/20">
+                    <div class="p-5 rounded-2xl bg-ivory/70 border border-champagne/25 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs uppercase tracking-[0.22em] text-champagneDark font-semibold mb-3">
+                                Đại Diện Nhà Gái
+                            </p>
+                            <p class="font-serif text-lg font-bold text-charcoal" id="bride-father">Ông Nguyễn Văn Thưởng</p>
+                            <p class="font-serif text-lg font-bold text-charcoal mb-2" id="bride-mother">Bà Lê Thị Vỵ</p>
+                            <p class="text-xs text-muted leading-relaxed" id="bride-address">
+                                Số 45 Đường Nguyễn Du, Quận 1, TP. Hồ Chí Minh
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-champagne/20">
                             <span class="text-[11px] uppercase tracking-widest text-muted block">Cô Dâu</span>
-                            <span class="font-script text-4xl text-burgundy" id="bride-name-short">Hà Thu</span>
+                            <span class="font-script text-4xl text-burgundy block my-1" id="bride-name-short">Hà Thu</span>
+                            <span class="font-serif text-sm font-semibold text-charcoal">Nguyễn Thị Hà Thu</span>
                         </div>
                     </div>
                 </div>
@@ -585,6 +589,11 @@
                     <div id="wishes-list" class="space-y-3.5 max-h-[420px] overflow-y-auto pr-1">
                         <!-- Lời chúc được render tự động -->
                     </div>
+                    <div id="wishes-pagination" class="mt-3 text-center hidden">
+                        <button onclick="loadMoreWishes()" class="px-4 py-2 rounded-full bg-white hover:bg-burgundy hover:text-ivory text-xs font-medium text-burgundy border border-champagne/40 transition-colors">
+                            Xem thêm lời chúc cũ hơn
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -645,7 +654,7 @@
                          data-fallback="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STK:190368889999-Techcombank-PHUONG%20NAM"
                          onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/180x180/FAF7F2/8B1E24?text=QR+Chu+Re'; }"
                          alt="QR Mừng Cưới Phương Nam" class="w-36 h-36 mx-auto rounded-xl border border-cream p-1 object-contain">
-                    <p class="font-semibold text-sm text-charcoal mt-3">PHƯƠNG NAM</p>
+                    <p class="font-semibold text-sm text-charcoal mt-3">NGUYỄN PHƯƠNG NAM</p>
                     <p class="text-xs text-muted">Techcombank</p>
                     <p class="font-mono text-sm font-bold text-burgundy mt-1">1903 6888 9999</p>
                     <button onclick="copyText('190368889999', 'Đã sao chép STK Chú Rể!')"
@@ -658,10 +667,10 @@
                 <div class="bg-white p-4 rounded-2xl border border-champagne/40 text-center">
                     <span class="text-[11px] uppercase tracking-wider font-semibold text-burgundy block mb-2">Mừng Cưới Cô Dâu</span>
                     <img src="images/qr-bride.jpg"
-                         data-fallback="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STK:001100456789-Vietcombank-HA%20THU"
-                         onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/180x180/FAF7F2/8B1E24?text=QR+Co+Dau'; }"
-                         alt="QR Mừng Cưới Hà Thu" class="w-36 h-36 mx-auto rounded-xl border border-cream p-1 object-contain">
-                    <p class="font-semibold text-sm text-charcoal mt-3">HÀ THU</p>
+                         data-fallback="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=STK:001100456789-Vietcombank-NGUYEN%20THI%20HA%20THU"
+                         onerror="if (this.dataset.fallback && this.src !== this.dataset.fallback) { this.src = this.dataset.fallback; } else { this.src = 'https://placehold.co/180x180/FAF8F5/3A322C?text=QR+Co+Dau'; }"
+                         alt="QR Mừng Cưới Nguyễn Thị Hà Thu" class="w-36 h-36 mx-auto rounded-xl border border-cream p-1 object-contain">
+                    <p class="font-semibold text-sm text-charcoal mt-3">NGUYỄN THỊ HÀ THU</p>
                     <p class="text-xs text-muted">Vietcombank</p>
                     <p class="font-mono text-sm font-bold text-burgundy mt-1">0011 0045 6789</p>
                     <button onclick="copyText('001100456789', 'Đã sao chép STK Cô Dâu!')"
@@ -723,6 +732,24 @@
                     </button>
                 </div>
 
+                <!-- Khu vực kiểm thử tải 500 lời chúc trong Sổ Lưu Bút -->
+                <div class="mt-2 p-3.5 rounded-2xl bg-white border border-champagne/40">
+                    <p class="text-xs font-semibold text-charcoal mb-1">
+                        <i class="fa-solid fa-flask text-burgundy mr-1"></i> Kiểm thử sức chứa Sổ Lưu Bút (500 khách):
+                    </p>
+                    <p class="text-[11px] text-muted mb-2.5">
+                        Bấm thử để mô phỏng 500 khách mời đồng loạt gửi xác nhận &amp; kiểm tra độ mượt của trang.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="simulate500Wishes()" class="px-4 py-2 rounded-xl bg-ivory hover:bg-cream border border-champagne text-burgundy text-xs font-semibold transition-colors">
+                            <i class="fa-solid fa-users mr-1"></i> Giả lập 500 lời chúc
+                        </button>
+                        <button onclick="resetWishesToDefault()" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-charcoal text-xs font-medium transition-colors">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Khôi phục mặc định
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Kết quả danh sách link -->
                 <div id="bulk-results-container" class="hidden mt-2 border-t border-champagne/30 pt-3">
                     <p class="text-xs font-semibold text-burgundy mb-2" id="bulk-count-label">Đã tạo 0 đường link:</p>
@@ -737,45 +764,39 @@
          ===================================================================== -->
     <script>
         /**
-         * 1. CẤU HÌNH THÔNG TIN CƠ BẢN (BẠN CÓ THỂ THAY ĐỔI TẠI ĐÂY)
+         * 1. CẤU HÌNH THÔNG TIN CÔ DÂU CHÚ RỂ & DANH SÁCH ẢNH
          */
         const WEDDING_CONFIG = {
-            groomFull: "Phương Nam",
-            groomShort: "Phương Nam",
-            brideFull: "Hà Thu",
-            brideShort: "Hà Thu",
-            monogram: "N&T",
-            weddingDateDisplay: "20 . 12 . 2026",
-            weddingDateText: "Chủ Nhật, 20 . 12 . 2026",
-            lunarDateText: "(Tức ngày 12 tháng 11 năm Bính Ngọ)",
-            // Định dạng ISO chuẩn cho đồng hồ đếm ngược: YYYY-MM-DDTHH:mm:ss
-            countdownTarget: "2026-12-20T17:30:00",
-            // (Tùy chọn) Dán URL Google Apps Script Web App vào đây nếu muốn đổ RSVP thẳng về Google Sheets
-            googleSheetWebhookURL: ""
+            groomName: "Nguyễn Phương Nam",
+            brideName: "Nguyễn Thị Hà Thu",
+            countdownTarget: "2026-12-20T17:30:00+07:00",
+            googleSheetWebhookURL: "" // Dán URL Google Apps Script Web App tại đây nếu muốn đồng bộ 500 khách về Google Sheets
         };
 
-        // Danh sách ảnh album cưới: chỉ cần tạo thư mục "images/" ngang hàng với index.html
-        // và đặt các file couple-1.jpg, couple-2.jpg, couple-3.jpg, couple-4.jpg vào đó.
         const GALLERY_IMAGES = [
             {
-                src: "images/couple-1.jpg",
-                fallback: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
-                caption: "Ảnh cưới 1 - images/couple-1.jpg"
+                src: "images/MR5_0882.jpg",
+                fallback: "https://placehold.co/600x800/FAF8F5/3A322C?text=MR5_0882.jpg"
             },
             {
-                src: "images/couple-2.jpg",
-                fallback: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
-                caption: "Ảnh cưới 2 - images/couple-2.jpg"
+                src: "images/MR5_1016.jpg",
+                fallback: "https://placehold.co/600x800/FAF8F5/3A322C?text=MR5_1016.jpg"
             },
             {
-                src: "images/couple-3.jpg",
-                fallback: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=80",
-                caption: "Ảnh cưới 3 - images/couple-3.jpg"
+                src: "images/MR5_1897.jpg",
+                fallback: "https://placehold.co/600x800/FAF8F5/3A322C?text=MR5_1897.jpg"
             },
             {
-                src: "images/couple-4.jpg",
-                fallback: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80",
-                caption: "Ảnh cưới 4 - images/couple-4.jpg"
+                src: "images/MR5_1513.jpg",
+                fallback: "https://placehold.co/600x800/FAF8F5/3A322C?text=MR5_1513.jpg"
+            },
+            {
+                src: "images/MR5_1428.jpg",
+                fallback: "https://placehold.co/600x800/FAF8F5/3A322C?text=MR5_1428.jpg"
+            },
+            {
+                src: "images/MR5_1274.jpg",
+                fallback: "https://placehold.co/600x800/FAF8F5/3A322C?text=MR5_1274.jpg"
             }
         ];
 
@@ -811,7 +832,6 @@
 
             document.getElementById('env-guest-name').textContent = guestName;
             document.getElementById('main-guest-name').textContent = guestName;
-            // Gán sẵn URL hiện tại vào công cụ tạo link hàng loạt (mặc định trỏ đúng repo của bạn nếu mở local)
             const cleanCurrentUrl = window.location.href.split('?')[0];
             const defaultBaseUrl = cleanCurrentUrl.startsWith('http')
                 ? cleanCurrentUrl
@@ -836,7 +856,6 @@
                 }).toDestination();
                 pianoSynth.volume.value = -12;
 
-                // Giai điệu hợp âm Canon in D nhẹ nhàng
                 const chords = [
                     ["D4", "F#4", "A4"],
                     ["A3", "C#4", "E4"],
@@ -987,8 +1006,10 @@
         }
 
         /**
-         * 6. XÁC NHẬN THAM DỰ (RSVP) & SỔ LƯU BÚT TRỰC TUYẾN
+         * 6. XÁC NHẬN THAM DỰ (RSVP) & SỔ LƯU BÚT TRỰC TUYẾN (HỖ TRỢ 500+ LỜI CHÚC)
          */
+        let visibleWishesLimit = 15;
+
         function getStoredWishes() {
             try {
                 const saved = localStorage.getItem('wedding_wishes_v1');
@@ -1001,9 +1022,11 @@
         function renderWishes() {
             const wishes = getStoredWishes();
             const list = document.getElementById('wishes-list');
+            const paginationWrap = document.getElementById('wishes-pagination');
             document.getElementById('wishes-count').textContent = `${wishes.length} lời chúc`;
 
-            list.innerHTML = wishes.map(item => `
+            const visibleItems = wishes.slice(0, visibleWishesLimit);
+            list.innerHTML = visibleItems.map(item => `
                 <div class="bg-white p-4 rounded-2xl border border-champagne/25 shadow-sm">
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                         <p class="font-semibold text-sm text-charcoal">${escapeHTML(item.name)}</p>
@@ -1014,6 +1037,54 @@
                     <p class="text-xs text-muted leading-relaxed italic">"${escapeHTML(item.wish)}"</p>
                 </div>
             `).join('');
+
+            if (wishes.length > visibleWishesLimit) {
+                paginationWrap.classList.remove('hidden');
+                paginationWrap.querySelector('button').textContent = `Xem thêm (${wishes.length - visibleWishesLimit} lời chúc nữa)`;
+            } else {
+                paginationWrap.classList.add('hidden');
+            }
+        }
+
+        function loadMoreWishes() {
+            visibleWishesLimit += 25;
+            renderWishes();
+        }
+
+        function simulate500Wishes() {
+            const sampleNames = ["Anh Minh", "Chị Lan", "Bạn Hoàng", "Gia đình Bác Hùng", "Cô Mai", "Chú Dũng", "Em Thảo", "Vợ chồng Anh Khoa", "Nhóm Đại Học", "Đồng nghiệp Công ty"];
+            const sampleTexts = [
+                "Chúc Phương Nam & Hà Thu trăm năm hạnh phúc, sớm đón tin vui!",
+                "Mừng ngày trọng đại của hai bạn, chúc hai vợ chồng luôn yêu thương nhau.",
+                "Hẹn gặp hai bạn tại tiệc cưới nhé! Chúc mừng hạnh phúc!",
+                "Chúc đôi uyên ương đầu bạc răng long, vạn sự như ý."
+            ];
+            const simulated = [];
+            for (let i = 500; i >= 1; i--) {
+                simulated.push({
+                    name: `${sampleNames[i % sampleNames.length]} #${i}`,
+                    side: i % 2 === 0 ? "Nhà Trai" : "Nhà Gái",
+                    status: i % 7 === 0 ? "Chưa chắc chắn" : "Sẽ tham dự",
+                    wish: sampleTexts[i % sampleTexts.length]
+                });
+            }
+            try {
+                localStorage.setItem('wedding_wishes_v1', JSON.stringify(simulated));
+            } catch (e) {}
+            visibleWishesLimit = 15;
+            renderWishes();
+            closeBulkGenerator();
+            document.getElementById('rsvp').scrollIntoView({ behavior: 'smooth' });
+            showToast("Đã nạp thử 500 lời chúc! Kéo Sổ Lưu Bút để kiểm tra.");
+        }
+
+        function resetWishesToDefault() {
+            try {
+                localStorage.removeItem('wedding_wishes_v1');
+            } catch (e) {}
+            visibleWishesLimit = 15;
+            renderWishes();
+            showToast("Đã khôi phục Sổ Lưu Bút mặc định!");
         }
 
         async function handleRsvpSubmit(e) {
@@ -1244,7 +1315,7 @@
                 speedX: Math.random() * 0.6 - 0.3,
                 angle: Math.random() * Math.PI * 2,
                 spin: (Math.random() - 0.5) * 0.02,
-                color: Math.random() > 0.35 ? 'rgba(197, 160, 89, 0.35)' : 'rgba(139, 30, 36, 0.22)'
+                color: Math.random() > 0.4 ? 'rgba(184, 155, 114, 0.35)' : 'rgba(240, 235, 227, 0.55)'
             }));
 
             function animate() {
